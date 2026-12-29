@@ -3,7 +3,7 @@ layout: post
 title: "Which bug do you fix first?"
 ---
 
-*How to decide when AI keeps finding more security bugs*
+*How to decide when there are more security bugs than you can fix*
 
 You have more bugs than you can fix this week. Some are in your own code, others in your dependencies or infrastructure. Which bug goes first?
 
@@ -13,21 +13,17 @@ You can't ship it all today, so something goes first.
 
 The short answer: of the bugs that affect you, start with the ones that are actively exploited or easily could be. Then go by how severe a bug is in your setup, and start earlier on fixes that are slow to roll out. Some of those calls will be wrong, so write down the fact each one depends on, and look again if it changes.
 
-## Finding got cheap
+## More bugs, unreliable severity
 
-Both common answers were easier to live with when there were fewer bugs. Now AI finds them faster than ever, but fixing them properly is still hard. So deciding what to fix first matters even more. Any decision can be wrong, so assess carefully and plan for mistakes.
+Both common answers were easier to live with when there were fewer bugs. Now there are far more, and each one still needs a careful fix, so what you fix first matters even more.
 
-The numbers show the change. From January to September 2026, [72,812 CVEs were published](https://www.cve.org/About/Metrics), about twice as many as in the same months of 2025. In the third quarter, it was three times as many. [Most records don't say which tool found the bug](https://arxiv.org/pdf/2611.26601v1), so it's hard to tell how much of that is AI, but the timing fits.
+[CVE counts](https://www.cve.org/About/Metrics) and bug bounties both show the change. On Immunefi, [submissions rose 136% in the first nine months of 2026, and unique valid findings doubled](https://immunefi.com/blog/company-announcement/immunefi-studio-the-all-in-one-research-suite-for-the-ai-era/). On HackerOne, [the backlog of valid, unresolved reports grew 131% in two years](https://www.hackerone.com/report/hacker-powered-security).
 
-Bug bounties are under the same pressure. On Immunefi, [submissions rose 136% in the first nine months of 2026, and unique valid findings doubled](https://immunefi.com/blog/company-announcement/immunefi-studio-the-all-in-one-research-suite-for-the-ai-era/). On HackerOne, [the backlog of valid, unresolved reports grew 131% in two years](https://www.hackerone.com/report/hacker-powered-security).
+You can't just take the severity as given, whether it comes from a report, a CVE or a blog post. It can be too high. Researchers and security labs have little incentive to rate a bug lower, because a higher rating may pay more, get read sooner, or bring more attention. Many also don't analyze the severity in depth, and that's fine. Severity can also be too low, because nobody has found the worst impact or the easiest way to exploit it yet. You know your system best, so you have to work out how much the bug matters there.
 
-It's tempting to call this a spam problem and let AI handle it. That helps. AI can close duplicates and obvious junk, and the latest models can [confirm some bugs on their own](https://arxiv.org/pdf/2611.26601v1). But the number of real bugs is growing too, and confirming a bug doesn't fix it. Someone has to decide how much it matters, fix it and test the fix. Meanwhile, a real critical can sit in the same queue.
+## Why not just patch everything quickly?
 
-You can't just take the severity as given either, whether it comes from a report, a CVE or a blog post. It can be too high. In one study, [11 of 17 open source maintainers](https://arxiv.org/html/2409.07670v2) said they had received reports with overstated severity. Researchers and security labs have little incentive to rate a bug lower, because a higher rating may pay more, get read sooner, or bring more attention. Many also don't analyze the severity in depth, and that's fine. Severity can also be too low, because nobody has found the worst impact or the easiest way to exploit it yet. You know your system best, so you have to work out how much the bug matters there.
-
-## Fixing is still hard
-
-Fixing everything at once has a cost, which is why the order matters. If every bug is critical, someone picks what ships first, just without saying why. Here are ten reasons fixing is hard. They overlap, and one can make another worse. If you don't need convincing, skip to [How to decide](#how-to-decide).
+Fixing everything at once has a cost, which is why the order matters. If every bug is critical, someone picks what ships first, just without saying why. Here are ten reasons you can't just patch everything quickly. They overlap, and one can make another worse. If you don't need convincing, skip to [How to decide](#how-to-decide).
 
 ### AI can't do it alone
 
@@ -101,7 +97,7 @@ No official statement says which algorithms are affected or what an attack would
 
 ## How to decide
 
-[CISA's KEV catalog](https://www.cisa.gov/known-exploited-vulnerabilities-catalog), [EPSS](https://www.first.org/epss/) and [SSVC](https://certcc.github.io/SSVC/howto/deployer_tree) are a good place to start. KEV lists bugs known to be exploited, EPSS estimates how likely a published CVE is to be exploited in the next 30 days, and SSVC is a decision tree that tells you how fast to act. But the first two don't know your setup, and none of them weighs the fix: how long it takes to roll out, what it might break and whether it really closes the bug.
+[CISA's KEV catalog](https://www.cisa.gov/known-exploited-vulnerabilities-catalog), [EPSS](https://www.first.org/epss/) and [SSVC](https://certcc.github.io/SSVC/howto/deployer_tree) are the usual place to start. They tell you which bugs are known to be exploited, which are likely to be next, and how fast to act. But the first two don't know your setup, and none of them weighs the fix: how long it takes to roll out, what it might break and whether it really closes the bug.
 
 No process makes these problems go away, but a few principles can help you choose.
 
