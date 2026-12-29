@@ -137,7 +137,7 @@ Appropriate advisory volume, by install base and share of installs affected.
 
 So read the announcement to the end and separate three things: what the public proof shows, what the researchers say they achieved, and what has to be true in your setup. For widely discussed bugs, sites like [tl;drCVE](https://tldrcve.com/) can save you some time. It explains who is affected and links its sources. It's a small project, so follow those links before you rely on it.
 
-And don't lean too hard on "difficult to exploit". Attackers often needed a separate exploit for each target, but AI is changing that. In December 2026, [OpenAI described a model that adapts an exploit to its target while it runs](https://openai.com/index/dynamic-weird-machine-programming/). It was only tested on one NGINX bug, but the direction is clear. So "the exploit is hard to write" is a weak reason to wait. Better ones are that the damage would be easy to undo or that only admins can reach the bug.
+And don't lean too hard on "difficult to exploit". Memory corruption exploits often had to be reworked for each version and setup, but AI is changing that. In December 2026, [OpenAI described a model that adapts an exploit to its target while it runs](https://openai.com/index/dynamic-weird-machine-programming/). It was only tested on one NGINX bug, but the direction is clear. So "the exploit is hard to write" is a weak reason to wait. Better ones are that the damage would be easy to undo or that only admins can reach the bug.
 
 ### Look beyond the reported bug
 
