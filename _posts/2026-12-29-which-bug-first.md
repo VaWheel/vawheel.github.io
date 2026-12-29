@@ -3,7 +3,7 @@ layout: post
 title: "Which bug do you fix first?"
 ---
 
-*AI made finding security bugs cheap. Fixing them still isn't.*
+*How to decide when AI keeps finding more security bugs*
 
 You have more bugs than you can fix this week. Some are in your own code, others in your dependencies or infrastructure. Which bug goes first?
 
