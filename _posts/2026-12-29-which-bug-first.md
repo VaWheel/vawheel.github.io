@@ -131,7 +131,7 @@ But overstating severity also has a cost. A false critical can take hours from a
 
 Even if the score is fair, the announcement can mislead. It often leads with how popular the software is and what the worst case looks like. The conditions come later: a certain processor, a certain version, a feature your project may not even use, a separate exploit for each target. A bug in software with billions of installs may affect only a few of them. If yours is one, though, it's your emergency.
 
-![Two-by-two chart of install base (dozens to billions) against share of installs affected (rounds to 0% to 100%). Small base, high share: all installs affected, both of them. Large base, high share: the hype is earned, billions affected. Small base, low share: one install affected, the reporter's. Large base, low share: billions of installs, dozens affected.](/images/which-bug-first/install-base-vs-share-affected.png){: width="450"}
+![Two-by-two chart of install base (dozens to billions) against share of installs affected (rounds to 0% to 100%). Small base, high share: all installs affected, both of them. Large base, high share: the hype is earned, billions affected. Small base, low share: one install affected, the reporter's. Large base, low share: billions of installs, dozens affected.](/images/which-bug-first/install-base-vs-share-affected.png){: width="600"}
 
 Appropriate advisory volume, by install base and share of installs affected.
 
